@@ -1,0 +1,21 @@
+{
+  "name": "sprite-collection-tracker",
+  "version": "0.1.0",
+  "description": "A local Electron sprite collection tracker with image generation and a hotkey overlay.",
+  "main": "src/main.js",
+  "scripts": {
+    "start": "electron .",
+    "dev": "electron . --dev",
+    "lint": "node --check src/main.js && node --check src/preload.js && node --check src/data/sprites.js && node --check src/state.js && node --check src/image-generator.js && node --check src/renderer.js && node --check src/overlay/overlay.js"
+  },
+  "keywords": [
+    "electron",
+    "overlay",
+    "fortnite"
+  ],
+  "author": "",
+  "license": "MIT",
+  "devDependencies": {
+    "electron": "^42.5.0"
+  }
+}

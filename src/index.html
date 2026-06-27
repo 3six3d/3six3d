@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sprite Collection Tracker</title>
+    <link rel="stylesheet" href="./styles.css">
+  </head>
+  <body>
+    <main class="app-shell">
+      <header class="app-header">
+        <div class="brand">
+          <span class="brand-mark">ST</span>
+          <div>
+            <h1>Sprite Collection Tracker</h1>
+            <p id="save-status">Loading local collection...</p>
+          </div>
+        </div>
+
+        <div class="header-actions">
+          <button class="secondary-button" type="button" id="open-folder-button" disabled>Open Folder</button>
+          <button class="secondary-button" type="button" id="show-overlay-button">Show Overlay</button>
+          <button class="primary-button" type="button" id="generate-image-button">Generate Image</button>
+        </div>
+      </header>
+
+      <section class="summary-band" aria-label="Collection summary">
+        <div class="summary-stat">
+          <span class="summary-label">Collected</span>
+          <strong id="collected-count">0</strong>
+        </div>
+        <div class="summary-stat">
+          <span class="summary-label">Needed</span>
+          <strong id="needed-count">0</strong>
+        </div>
+        <div class="summary-stat">
+          <span class="summary-label">Total</span>
+          <strong id="total-count">0</strong>
+        </div>
+        <div class="progress-wrap" aria-label="Collection progress">
+          <div class="progress-track">
+            <div class="progress-fill" id="progress-fill"></div>
+          </div>
+          <span id="progress-label">0%</span>
+        </div>
+      </section>
+
+      <section class="controls" aria-label="Sprite filters">
+        <label class="search-field">
+          <span>Search</span>
+          <input id="search-input" type="search" autocomplete="off" placeholder="Name, theme, rarity">
+        </label>
+
+        <label class="select-field">
+          <span>Theme</span>
+          <select id="theme-filter"></select>
+        </label>
+
+        <label class="shortcut-field">
+          <span>Overlay Shortcut</span>
+          <input id="overlay-shortcut-input" type="text" autocomplete="off" spellcheck="false" readonly placeholder="Set shortcut">
+        </label>
+
+        <div class="status-filter" role="group" aria-label="Collection status">
+          <button class="status-tab is-active" type="button" data-status="all">All</button>
+          <button class="status-tab" type="button" data-status="needed">Needed</button>
+          <button class="status-tab" type="button" data-status="collected">Collected</button>
+        </div>
+      </section>
+
+      <section class="grid-shell">
+        <div class="sprite-grid" id="sprite-grid" aria-live="polite"></div>
+        <p class="empty-state" id="empty-state" hidden>No sprites match the current filters.</p>
+      </section>
+    </main>
+
+    <script src="./data/sprites.js"></script>
+    <script src="./state.js"></script>
+    <script src="./image-generator.js"></script>
+    <script src="./renderer.js"></script>
+  </body>
+</html>
